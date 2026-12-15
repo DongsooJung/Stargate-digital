@@ -1,15 +1,14 @@
 /* Stargate Digital Store — checkout bridge (Paddle Billing) */
 (function () {
-  // Filled in from the Paddle dashboard once the store is approved.
-  // Leave empty until then: the buttons fall back to the e-mail order route.
   var PADDLE = {
-    clientToken: "",           // e.g. "live_xxxxxxxxxxxxxxxxxxxxx"
+    // Public client-side token issued by Paddle for this storefront.
+    clientToken: "live_e5795311a8330d381c7d76b566a",
     environment: "production", // "sandbox" | "production"
     prices: {
-      pro_monthly:   "",
-      pro_annual:    "",
-      koi_100:       "",
-      koi_solutions: ""
+      pro_monthly:   "pri_01m9wb9vak59tjty7wfczc9jkh",
+      pro_annual:    "pri_01m9wbc09xmca7ewhvmdpny80b",
+      koi_100:       "pri_01m9wbj9d1fh6myt2f7559qher",
+      koi_solutions: "pri_01m9wbp4ycdtmndpjy77pgpakj"
     }
   };
 
@@ -27,13 +26,16 @@
     var s = document.createElement("script");
     s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
     s.onload = function () {
-      if (PADDLE.environment === "sandbox") {
-        window.Paddle.Environment.set("sandbox");
-      }
-      window.Paddle.Initialize({ token: PADDLE.clientToken });
-      loaded = true;
+      try {
+        if (PADDLE.environment === "sandbox") {
+          window.Paddle.Environment.set("sandbox");
+        }
+        window.Paddle.Initialize({ token: PADDLE.clientToken });
+        loaded = true;
+      } catch (err) { /* fall through to the e-mail route */ }
       cb();
     };
+    s.onerror = function () { cb(); };
     document.head.appendChild(s);
   }
 
@@ -51,21 +53,29 @@
     if (modal) { modal.classList.add("on"); }
   }
 
+  function openCheckout(key, priceId) {
+    try {
+      window.Paddle.Checkout.open({
+        items: [{ priceId: priceId, quantity: 1 }],
+        settings: { displayMode: "overlay", theme: "light", locale: "en" }
+      });
+    } catch (err) {
+      fallback(key);
+    }
+  }
+
   document.addEventListener("click", function (e) {
     var btn = e.target.closest(".buy");
     if (!btn) return;
+    e.preventDefault();
     var key = btn.getAttribute("data-product");
     var priceId = PADDLE.prices[key];
     if (PADDLE.clientToken && priceId) {
-      e.preventDefault();
       loadPaddle(function () {
-        window.Paddle.Checkout.open({
-          items: [{ priceId: priceId, quantity: 1 }],
-          settings: { displayMode: "overlay", theme: "light", locale: "en" }
-        });
+        if (window.Paddle && loaded) { openCheckout(key, priceId); }
+        else { fallback(key); }
       });
     } else {
-      e.preventDefault();
       fallback(key);
     }
   });
