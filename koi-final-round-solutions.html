@@ -89,7 +89,7 @@
         <li style="padding:6px 0;border-top:1px solid var(--line)">ISBN 979-11-994914-0-3</li>
         <li style="padding:6px 0;border-top:1px solid var(--line)">2016–2025 final rounds</li>
         <li style="padding:6px 0;border-top:1px solid var(--line)">Delivered by e-mail link</li>
-        <li style="padding:6px 0;border-top:1px solid var(--line)">VAT/GST added by Paddle at checkout</li>
+        <li style="padding:6px 0;border-top:1px solid var(--line)">PayPal, card or Apple Pay</li>
       </ul>
       <p class="note">Also available in Korean bookstores as an e-book. This store sells the direct PDF from the publisher.</p>
     </aside>
@@ -105,19 +105,21 @@
     </div>
     <div class="fnote">
       <p>Byeoluimun Inc. (주식회사 별의문) · CEO Dongsoo Jung (정동수) · Business Registration No. 848-86-03835 · 47, Gangnam-daero 112-gil, 2F, Gangnam-gu, Seoul, Republic of Korea</p>
-      <p>Payments are processed by Paddle.com Market Ltd. as Merchant of Record. © 2026 Byeoluimun Inc.</p>
+      <p>Payments are processed by PayPal. Byeoluimun Inc. is the seller of record for every order. © 2026 Byeoluimun Inc.</p>
     </div>
   </div>
 </footer>
 
 <div class="modal" id="checkoutModal">
   <div class="sheet">
-    <h3>Checkout by Paddle</h3>
-    <p>Card checkout opens in a Paddle window. If it does not open, e-mail us and we will send a secure payment link the same business day.</p>
-    <p>E-mail: <a href="mailto:support@stargateedu.co.kr" style="color:#0B2A4A;font-weight:700">support@stargateedu.co.kr</a></p>
+    <h3 id="modalTitle">Subscribe with PayPal</h3>
+    <p id="modalText">Choose PayPal, a card or Apple Pay to complete the subscription.</p>
+    <div id="paypalButtons" style="min-height:52px;margin:16px 0 4px"></div>
+    <p id="modalDone" style="display:none;background:#F6F8FB;border:1px solid #E3E8EF;border-radius:10px;padding:12px 14px;font-size:13px"></p>
+    <p style="font-size:12.5px;color:#5D6B7E">If the payment buttons do not load, e-mail <a href="mailto:support@stargateedu.co.kr" style="color:#0B2A4A;font-weight:700">support@stargateedu.co.kr</a> and we will send a secure payment link the same business day.</p>
     <div class="row">
       <button class="btn small ghost" style="color:#0B2A4A;border-color:#C9D3DF" onclick="document.getElementById('checkoutModal').classList.remove('on')">Close</button>
-      <a class="btn small navy" id="modalMail" href="mailto:support@stargateedu.co.kr">E-mail to order</a>
+      <a class="btn small navy" id="modalMail" href="mailto:support@stargateedu.co.kr">E-mail us</a>
     </div>
   </div>
 </div>

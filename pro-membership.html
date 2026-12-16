@@ -69,15 +69,15 @@
 
       <h2 style="color:var(--navy);font-size:23px;margin:26px 0 12px">How access is opened</h2>
       <ol style="font-size:14.5px;color:#3B4A5E;margin:0 0 20px 20px;line-height:1.9">
-        <li>Complete the payment at the Paddle checkout on this page.</li>
-        <li>We receive the purchase e-mail and order number from Paddle automatically.</li>
+        <li>Complete the payment at the PayPal checkout on this page.</li>
+        <li>We receive the payment e-mail and transaction ID from PayPal automatically.</li>
         <li>Pro is enabled on the matching Stargate account within one business day of payment, usually much sooner.</li>
         <li>Sign in at <b>stargateedu.co.kr/membership</b> with the same address to open the archive.</li>
       </ol>
 
       <h2 style="color:var(--navy);font-size:23px;margin:26px 0 12px">Billing and cancellation</h2>
-      <p style="font-size:14.5px;color:#3B4A5E;margin-bottom:10px">Monthly plans renew every month and annual plans every twelve months at the price shown, until cancelled. Cancel from the link in your Paddle receipt e-mail or by writing to support@stargateedu.co.kr. After cancelling, access continues to the end of the period already paid for; no further charge is made.</p>
-      <p style="font-size:14.5px;color:#3B4A5E">Paddle, our Merchant of Record, charges the card, calculates VAT/GST for your country and issues the invoice. Refunds follow the <a href="refund-policy.html" style="color:var(--navy);font-weight:700;text-decoration:underline">Refund Policy</a>.</p>
+      <p style="font-size:14.5px;color:#3B4A5E;margin-bottom:10px">Monthly plans renew every month and annual plans every twelve months at the price shown, until cancelled. Cancel from your PayPal account (Settings → Payments → Automatic payments), from the link in your PayPal receipt e-mail, or by writing to support@stargateedu.co.kr. After cancelling, access continues to the end of the period already paid for; no further charge is made.</p>
+      <p style="font-size:14.5px;color:#3B4A5E">PayPal, the payment provider, charges the card or PayPal balance and sends the payment receipt; the subscription itself is sold by Byeoluimun Inc. Refunds follow the <a href="refund-policy.html" style="color:var(--navy);font-weight:700;text-decoration:underline">Refund Policy</a>.</p>
 
       <h2 style="color:var(--navy);font-size:23px;margin:26px 0 12px">Licence and permitted use</h2>
       <p style="font-size:14.5px;color:#3B4A5E;margin-bottom:10px">The archive holds published statistics, research dashboards and the spreadsheets behind them. It is reference data, not investment, financial, legal or tax advice, and no recommendation is given for any individual decision.</p>
@@ -102,7 +102,7 @@
         <div style="font-size:12.5px;color:var(--gray)">₩190,000 per year · two months free</div>
         <button class="btn navy buy" data-product="pro_annual" style="width:100%;margin-top:12px">Subscribe annually</button>
       </div>
-      <p class="note" style="margin-top:6px">Prices exclude VAT/GST, which Paddle adds at checkout where applicable. Card payments are processed by Paddle.com Market Ltd. as Merchant of Record.</p>
+      <p class="note" style="margin-top:6px">Prices are in US dollars; the Korean-won figure is for reference. Payment is taken by PayPal — PayPal, card or Apple Pay. Byeoluimun Inc. is the seller of record.</p>
       <p class="note">Free samples: 5 strategy cards and 5 research dashboards are open to any signed-in visitor, so you can check the format before subscribing.</p>
     </aside>
   </div>
@@ -117,19 +117,21 @@
     </div>
     <div class="fnote">
       <p>Byeoluimun Inc. (주식회사 별의문) · CEO Dongsoo Jung (정동수) · Business Registration No. 848-86-03835 · 47, Gangnam-daero 112-gil, 2F, Gangnam-gu, Seoul, Republic of Korea</p>
-      <p>Payments are processed by Paddle.com Market Ltd. as Merchant of Record. © 2026 Byeoluimun Inc.</p>
+      <p>Payments are processed by PayPal. Byeoluimun Inc. is the seller of record for every order. © 2026 Byeoluimun Inc.</p>
     </div>
   </div>
 </footer>
 
 <div class="modal" id="checkoutModal">
   <div class="sheet">
-    <h3>Checkout by Paddle</h3>
-    <p>Card checkout opens in a Paddle window. If it does not open, e-mail us and we will send a secure payment link the same business day.</p>
-    <p>E-mail: <a href="mailto:support@stargateedu.co.kr" style="color:#0B2A4A;font-weight:700">support@stargateedu.co.kr</a></p>
+    <h3 id="modalTitle">Subscribe with PayPal</h3>
+    <p id="modalText">Choose PayPal, a card or Apple Pay to complete the subscription.</p>
+    <div id="paypalButtons" style="min-height:52px;margin:16px 0 4px"></div>
+    <p id="modalDone" style="display:none;background:#F6F8FB;border:1px solid #E3E8EF;border-radius:10px;padding:12px 14px;font-size:13px"></p>
+    <p style="font-size:12.5px;color:#5D6B7E">If the payment buttons do not load, e-mail <a href="mailto:support@stargateedu.co.kr" style="color:#0B2A4A;font-weight:700">support@stargateedu.co.kr</a> and we will send a secure payment link the same business day.</p>
     <div class="row">
       <button class="btn small ghost" style="color:#0B2A4A;border-color:#C9D3DF" onclick="document.getElementById('checkoutModal').classList.remove('on')">Close</button>
-      <a class="btn small navy" id="modalMail" href="mailto:support@stargateedu.co.kr">E-mail to order</a>
+      <a class="btn small navy" id="modalMail" href="mailto:support@stargateedu.co.kr">E-mail us</a>
     </div>
   </div>
 </div>
